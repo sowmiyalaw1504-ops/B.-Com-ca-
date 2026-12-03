@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B.Com (CA) | St. Antony's College</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff1744;--pink:#ff4fa3;--mute:#b9a9ae}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#07040a;color:#f4eef0;overflow-x:hidden}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 12% 55%,rgba(255,23,68,.35),transparent 45%),radial-gradient(circle at 90% 85%,rgba(255,79,163,.25),transparent 40%)}
+#parts{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#parts i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(105vh);opacity:0}20%{opacity:.8}to{transform:translateY(-10vh);opacity:0}}
+/* gate + intro */
+#gate,#intro{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .8s;padding:6%}
+#intro{z-index:100;opacity:0;pointer-events:none}#intro.on{opacity:1;pointer-events:auto}
+#gate small{color:var(--red);letter-spacing:2px;font-size:11px;margin-bottom:18px}
+#gate .btn{font-size:16px;padding:14px 36px;animation:pu 1.4s infinite}
+@keyframes pu{50%{box-shadow:0 0 45px var(--red)}}
+#gate.off,#intro.off{opacity:0;pointer-events:none}
+#cnt{position:absolute;left:5%;top:6%;font-size:clamp(60px,14vw,140px);font-weight:800;color:#888}
+#q{font-size:clamp(18px,4.5vw,36px);font-weight:600;line-height:1.7;opacity:0}
+#q b{color:var(--red);text-shadow:2px 0 #0ff,-2px 0 var(--pink);animation:gl .25s steps(2) infinite}
+@keyframes gl{50%{transform:translateX(3px);filter:hue-rotate(40deg)}}
+#intro.q #q{opacity:1;transition:1s}#intro.q #cnt{opacity:0}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1000px,94%);display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-radius:30px;background:rgba(20,12,18,.7);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);z-index:20;font-size:11px;letter-spacing:1px}
+nav b{color:var(--red);font-size:15px}nav a{color:#fff;text-decoration:none;margin:0 9px;text-transform:uppercase}
+nav .lt{background:var(--red);padding:7px 14px;border-radius:20px;margin:0}
+section{min-height:100vh;padding:100px 6% 50px;max-width:1100px;margin:auto;display:flex;flex-direction:column;justify-content:center}
+.kick{text-align:center;color:var(--red);font-size:11px;letter-spacing:3px;margin-bottom:6px}
+h2{font-size:clamp(34px,7vw,60px);font-weight:800;text-transform:uppercase;text-align:center;margin-bottom:34px}
+h2::after{content:"";display:block;width:50px;height:3px;background:var(--red);margin:10px auto 0}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;backdrop-filter:blur(10px)}
+.btn{display:inline-block;padding:11px 24px;border-radius:30px;background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:0;cursor:pointer;box-shadow:0 0 22px rgba(255,23,68,.55);margin:0 8px 8px 0}
+.btn.o{background:none;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+/* scroll reveal */
+.rv{opacity:0}
+h2.rv.in,.kick.rv.in{animation:gi 1s backwards;opacity:1}
+@keyframes gi{0%{opacity:0;filter:hue-rotate(90deg) blur(6px);transform:translateX(-30px)}35%{opacity:1;transform:translateX(12px)}65%{transform:translateX(-5px)}}
+.row.rv{transform:translateX(-80px);transition:.9s}.row.rv.in{opacity:1;transform:none}
+.sk.rv{transform:translateY(60px) scale(.9);transition:.8s}.sk.rv.in{opacity:1;transform:none}
+.tile.rv{transform:scale(.4) rotate(-30deg);transition:.7s}.tile.rv.in{opacity:1;transform:none}
+.abt.rv{transform:translateX(-70px);transition:1s}.abt.rv.in{opacity:1;transform:none}
+.hang.rv.in{opacity:1}
+.stat.rv{transform:translateY(40px);transition:.8s}.stat.rv.in{opacity:1;transform:none}
+/* hero */
+#home{max-width:none;padding:0;position:relative;overflow:hidden;flex-direction:row;align-items:center;justify-content:center;gap:4%;flex-wrap:wrap}
+.pn{position:absolute;inset:0;z-index:-1}
+.pn i{position:absolute;inset:0;background:linear-gradient(135deg,#2b3a34,#14110f);filter:drop-shadow(0 0 1px #fff)}
+.pn i:nth-child(1){clip-path:polygon(2% 14%,38% 14%,58% 86%,2% 86%)}
+.pn i:nth-child(2){clip-path:polygon(40% 14%,70% 14%,88% 86%,60% 86%);opacity:.8}
+.pn i:nth-child(3){clip-path:polygon(72% 14%,98% 14%,98% 86%,90% 86%);opacity:.6}
+.smoke{position:absolute;right:4%;top:12%;width:60%;height:76%;background:radial-gradient(ellipse,rgba(255,23,68,.85),transparent 65%);filter:blur(30px);animation:sm 5s ease-in-out infinite alternate;z-index:-1}
+@keyframes sm{to{transform:scale(1.15) translateX(-20px)}}
+.ht{padding:110px 0 30px 6%;max-width:520px;opacity:0}
+.lab{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:600;margin-bottom:12px}
+.ht h1{font-size:clamp(56px,13vw,120px);font-weight:800;line-height:.95;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.ht p{color:var(--mute);margin:14px 0 22px;font-size:14px}
+#glw{position:relative;width:min(520px,92vw);margin-right:3%;filter:drop-shadow(0 0 28px rgba(255,23,68,.9));opacity:0}
+#glw::before{content:"";position:absolute;inset:-22%;z-index:-1;background:radial-gradient(circle at 50% 55%,#ff1744 0,rgba(255,23,68,.65) 35%,transparent 70%);filter:blur(22px);animation:sm 4s ease-in-out infinite alternate}
+#gl{position:relative;aspect-ratio:890/664;-webkit-mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 60%,transparent 100%)}
+#gl .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:contrast(1.08) saturate(1.1)}
+.sh{position:absolute;inset:0;background:var(--img) center/cover;filter:contrast(1.08) saturate(1.1) drop-shadow(0 0 6px #fff);animation:shIn 2s cubic-bezier(.2,.8,.2,1) backwards paused;animation-delay:var(--d)}
+@keyframes shIn{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1.6)}}
+.go .sh{animation-play-state:running}
+#gl.done .sh{display:none}#gl.done .full{opacity:1}
+.go .ht{animation:rev 1.2s 1.2s both}.go #glw{animation:rev 1s both}
+@keyframes rev{0%{opacity:0;filter:hue-rotate(90deg) blur(6px);transform:translateX(-14px)}30%{opacity:1;transform:translateX(10px)}60%{transform:translateX(-5px)}100%{opacity:1;filter:none;transform:none}}
+.go #glw{animation-name:rev2}@keyframes rev2{from{opacity:0}to{opacity:1}}
+.cap{text-align:center;font-size:11px;letter-spacing:2px;color:var(--mute);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{padding:22px;text-align:center}.stat b{display:block;font-size:38px;color:var(--red)}.stat span{font-size:11px;color:var(--mute);letter-spacing:1px}
+/* events */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ec{position:relative;padding:10px;opacity:0;transition:transform .5s,box-shadow .5s,border-color .5s}
+.ec.in{opacity:1;animation:orbit 1.7s cubic-bezier(.2,.8,.2,1) backwards}
+.ec .n{position:absolute;top:2px;left:12px;font-size:46px;font-weight:800;color:rgba(255,255,255,.55);z-index:2;text-shadow:0 0 10px #000}
+.ec img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.ec.wide{grid-column:1/-1}.ec.wide img{aspect-ratio:2.4/1}
+.ec h4{font-size:13px;margin:8px 2px 2px}.ec small{color:var(--mute);font-size:11px}
+@keyframes orbit{0%{opacity:0;transform:perspective(900px) translate3d(var(--ox),0,-900px) rotateY(540deg) scale(.2)}55%{opacity:1;transform:perspective(900px) translate3d(calc(var(--ox)*-.45),-25px,-260px) rotateY(200deg) scale(.7)}100%{opacity:1;transform:perspective(900px) none}}
+.ec.hl{transform:scale(1.07);border-color:var(--red);box-shadow:0 0 38px rgba(255,23,68,.85);z-index:3}
+/* about */
+.ab{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
+.abt{flex:1;min-width:280px;padding:26px;line-height:1.8;color:var(--mute);font-size:14px}
+.chips span{display:inline-block;margin:4px;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);font-size:11px;color:#fff}
+.hang{width:min(340px,82vw);transform-origin:50% 0;animation:sw 3.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.nail{width:14px;height:14px;border-radius:50%;background:radial-gradient(#fff,#888);margin:auto;box-shadow:0 0 12px #fff}
+.hang svg{display:block;width:100%;height:60px}.hang line{stroke:#ddd;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.fr{padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);box-shadow:0 0 40px rgba(255,23,68,.5)}
+.fr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.row{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-bottom:12px}
+.row em{font-style:normal;color:var(--red);font-weight:800}.row b{flex:1;font-size:15px}
+.tag{font-size:10px;letter-spacing:1px;padding:5px 12px;border-radius:20px;background:rgba(255,23,68,.2);border:1px solid var(--red);white-space:nowrap}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sk{padding:18px}.sk h4{margin-bottom:4px}.sk small{color:var(--mute);font-size:11px}.sk .tag{float:right;margin-left:8px}
+.tiles{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.tile{width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:6px}
+.tile i{font-style:normal;font-size:28px}
+.ct{max-width:560px;margin:auto;padding:24px;width:100%}
+.ln{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;font-size:13px}
+.ln b{display:block;font-size:10px;color:var(--mute);letter-spacing:1px}
+.ct input,.ct textarea{width:100%;padding:12px;margin:6px 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.4);color:#fff;font-family:inherit}
+footer{text-align:center;padding:30px;font-size:11px;color:var(--mute)}
+.fb{position:fixed;bottom:14px;z-index:30;font-size:12px;padding:10px 16px}#mu{left:14px}#as{right:14px}
+@media(max-width:700px){.eg{grid-template-columns:repeat(2,1fr)}nav a:not(.lt){display:none}.ht{padding:100px 6% 0}#home{text-align:center}}
+</style></head><body class="lock">
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<div id="parts"></div>
+<div id="gate"><small>ST. ANTONY'S COLLEGE OF ARTS AND SCIENCE FOR WOMEN (AUTONOMOUS)</small><h2 style="margin-bottom:24px">B.Com (CA)<br>Department</h2><button class="btn" id="go">▶ TAP TO ENTER</button><p style="color:var(--mute);font-size:12px;margin-top:14px">🔊 Turn sound on</p></div>
+<div id="intro"><div id="cnt">0</div><div id="q">THE <b>DEPARTMENT</b> WHO TURNS <b>IDEAS</b><br>INTO <b>CAREERS</b></div></div>
+
+<nav><b>BCOM.CA</b><div><a href="#projects">Events</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#skills">Skills</a><a class="lt" href="#contact">Let's Talk</a></div></nav>
+
+<section id="home">
+  <div class="pn"><i></i><i></i><i></i></div><div class="smoke"></div>
+  <div class="ht">
+    <div class="lab">ST. ANTONY'S COLLEGE OF ARTS AND SCIENCE FOR WOMEN (AUTONOMOUS)</div>
+    <h1>B.COM<br>(CA)</h1>
+    <p>Department of Commerce – Computer Applications<br>Commerce + Coding, built for the future.</p>
+    <a class="btn" href="#projects">Explore Our Work</a><a class="btn o" href="#contact">Get In Touch</a>
+  </div>
+  <div><div id="glw"><div id="gl"><img class="full" src="images/hero.jpg" alt="Faculty"></div></div><div class="cap">OUR FACULTY</div></div>
+</section>
+
+<section id="stats" style="min-height:auto"><div class="stats">
+  <div class="glass stat rv"><b data-n="10">0</b><span>EVENTS &amp; SEMINARS</span></div>
+  <div class="glass stat rv"><b data-n="3">0</b><span>YEARS OF CODING</span></div>
+  <div class="glass stat rv"><b>2026</b><span>BATCH</span></div></div></section>
+
+<section id="projects" style="justify-content:flex-start">
+  <div class="kick rv">FEATURED WORKS</div><h2 class="rv">Events.</h2>
+  <div class="eg" id="eg"></div>
+</section>
+
+<section id="about">
+  <div class="kick rv">DEPARTMENT · FACULTY · STUDENTS</div><h2 class="rv">About Us.</h2>
+  <div class="ab">
+    <div class="glass abt rv">We are the Department of Commerce (Computer Applications) at St. Antony's College of Arts and Science for Women (Autonomous). Our students learn accounting, taxation and business studies along with programming, databases and data analysis.
+      <div class="chips" style="margin-top:14px"><span>Accounting</span><span>Taxation</span><span>Excel</span><span>RDBMS</span><span>R Language</span><span>Tally</span></div></div>
+    <div class="hang rv"><div class="nail"></div><svg viewBox="0 0 100 60" preserveAspectRatio="none"><line x1="50" y1="0" x2="10" y2="60"/><line x1="50" y1="0" x2="90" y2="60"/></svg>
+      <div class="fr"><img src="images/lamp.jpg" alt=""></div></div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="kick rv">WHAT WE TEACH</div><h2 class="rv">Courses &amp; Subjects.</h2>
+  <div>
+    <div class="glass row rv"><em>01</em><b>Financial Accounting</b><span class="tag">CORE</span></div>
+    <div class="glass row rv"><em>02</em><b>Corporate &amp; Cost Accounting</b><span class="tag">CORE</span></div>
+    <div class="glass row rv"><em>03</em><b>Business Law &amp; Auditing</b><span class="tag">CORE</span></div>
+    <div class="glass row rv"><em>04</em><b>Income Tax &amp; GST</b><span class="tag">CORE</span></div>
+    <div class="glass row rv"><em>05</em><b>Entrepreneurship Development</b><span class="tag">SKILL</span></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="kick rv">LEARN · PRACTISE · BUILD</div><h2 class="rv">Technical Skills.</h2>
+  <div class="sg">
+    <div class="glass sk rv"><span class="tag">I YEAR</span><h4>I B.COM CA</h4><small>ADVANCED EXCEL</small></div>
+    <div class="glass sk rv"><span class="tag">II YEAR</span><h4>II B.COM CA</h4><small>RELATIONAL DATABASE MANAGEMENT SYSTEM</small></div>
+    <div class="glass sk rv"><span class="tag">III YEAR</span><h4>III B.COM CA</h4><small>R LANGUAGE</small></div>
+    <div class="glass sk rv"><span class="tag">PRACTICAL</span><h4>Tally &amp; GST</h4><small>VOUCHERS · RETURNS · REPORTS</small></div>
+    <div class="glass sk rv"><span class="tag">BASICS</span><h4>Programming</h4><small>C · PYTHON · LOGIC BUILDING</small></div>
+    <div class="glass sk rv"><span class="tag">PRACTICAL</span><h4>MS Office</h4><small>EXCEL · WORD · POWERPOINT</small></div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="kick rv">CODING CLASSES</div><h2 class="rv">Our Tech Stack.</h2>
+  <div class="tiles">
+    <div class="glass tile rv"><i>📊</i>Adv. Excel</div><div class="glass tile rv"><i>🗄️</i>RDBMS</div><div class="glass tile rv"><i>📈</i>R Language</div><div class="glass tile rv"><i>🐍</i>Python</div>
+    <div class="glass tile rv"><i>⚙️</i>C</div><div class="glass tile rv"><i>☕</i>Java</div><div class="glass tile rv"><i>🌐</i>HTML</div><div class="glass tile rv"><i>🧾</i>Tally</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="kick rv">GET IN TOUCH</div><h2 class="rv">Contact.</h2>
+  <div class="glass ct">
+    <div class="glass ln">👩‍🏫<div><b>HEAD OF THE DEPARTMENT</b>Dr.B.Jesintha , B.Com (CA)</div></div>
+    <div class="glass ln">📞<div><b>CALL</b>+91 9787228626</div></div>
+    <div class="glass ln">✉️<div><b>EMAIL</b>sacwbcomca2024@gmail.com</div></div>
+    <div class="glass ln">📍<div><b>COLLEGE</b>St. Antony's College of Arts and Science for Women (Autonomous), Thamaraipadi, Dindigul</div></div>
+    <form action="mailto:hod@example.com" method="post" enctype="text/plain">
+      <input name="name" placeholder="Your Name" required><input name="email" type="email" placeholder="Your Email" required>
+      <textarea name="msg" rows="3" placeholder="Your message..." required></textarea>
+      <button class="btn" style="width:100%;margin:0">Send Message</button></form>
+  </div>
+</section>
+<footer>© 2026 Department of Commerce (CA) · St. Antony's College of Arts and Science for Women (Autonomous)</footer>
+<button class="btn fb" id="mu">🔊 Music</button><button class="btn fb" id="as">⏸ Auto-scroll</button>
+
+<script>
+const HERO="images/hero.jpg";
+const ev=[["e1","Awareness Programme"],["e2","Yoga Session"],["e3","Cultural Exhibition"],["e4","Craft & Eco Display"],["e5","Mehandi Art Activity"],["e6","Class Activity"],["e7","Guest Lecture"],["e8","Idea Generation Seminar"],["e9","State Level Essay – 2nd Prize"],["group","B.Com (CA) Family · Whole Batch 2026"]];
+const src={e1:"images/e1.jpg",e2:"images/e2.jpg",e3:"images/e3.jpg",e4:"images/e4.jpg",e5:"images/e5.jpg",e6:"images/e6.jpg",e7:"images/e7.jpg",e8:"images/e8.jpg",e9:"images/e9.jpg",group:"images/group.jpg"};
+const $=id=>document.getElementById(id);
+$("eg").innerHTML=ev.map((e,i)=>`<div class="glass ec rv${e[0]=="group"?" wide":""}" style="--ox:${[-340,0,340][i%3]}px"><span class="n">${i<9?"0":""}${i+1}</span><img src="${src[e[0]]}" alt=""><h4>${e[1]}</h4><small>B.Com (CA) · 2026</small></div>`).join("");
+$("parts").innerHTML=Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*10}s"></i>`).join("");
+// glass shards: fly in and JOIN into the full photo
+const C=[48,45],P=[[0,0],[42,0],[100,0],[100,50],[100,100],[58,100],[0,100],[0,55]];
+const g=$("gl");g.style.setProperty("--img","url("+HERO+")");
+P.forEach((p,i)=>{const q=P[(i+1)%8],d=document.createElement("div");d.className="sh";
+d.style.clipPath=`polygon(${C[0]}% ${C[1]}%,${p[0]}% ${p[1]}%,${q[0]}% ${q[1]}%)`;
+const a=i*.785;d.style.setProperty("--fx",Math.cos(a)*420+"px");d.style.setProperty("--fy",Math.sin(a)*420+"px");d.style.setProperty("--fr",(i%2?70:-70)+"deg");d.style.setProperty("--d",i*.15+"s");g.insertBefore(d,g.firstChild)});
+// scroll reveal (each element appears when YOU scroll to it)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+ const d=t.classList.contains("ec")?0:(Array.from(t.parentNode.children).indexOf(t)%3)*120;
+ setTimeout(()=>{t.classList.add("in");
+  if(t.classList.contains("ec")){setTimeout(()=>t.classList.add("hl"),1700);setTimeout(()=>t.classList.remove("hl"),2900)}
+  const b=t.querySelector("b[data-n]");if(b){let n=0,m=+b.dataset.n;const v=setInterval(()=>{b.textContent=++n;if(n>=m)clearInterval(v)},120)}
+ },d)}),{threshold:.25});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// music, intro, auto-scroll
+const bgm=$("bgm");bgm.volume=.6;
+$("mu").onclick=()=>{if(bgm.paused){bgm.play().catch(()=>{});$("mu").textContent="🔊 Music"}else{bgm.pause();$("mu").textContent="🔇 Music"}};
+let auto=false,pos=0,last=0;
+const loop=t=>{if(!auto)return;pos+=95*(t-last)/1000;last=t;scrollTo({top:Math.round(pos),behavior:"instant"});
+ if(pos>=document.documentElement.scrollHeight-innerHeight-2){setAuto(false);return}requestAnimationFrame(loop)};
+function setAuto(on){auto=on;$("as").textContent=on?"⏸ Auto-scroll":"▶ Auto-scroll";if(on){pos=scrollY;last=performance.now();requestAnimationFrame(loop)}}
+["wheel","touchstart","keydown"].forEach(e=>addEventListener(e,ev=>{if(!ev.target.closest||!ev.target.closest(".fb"))auto=false,$("as").textContent="▶ Auto-scroll"},{passive:true}));
+$("as").onclick=()=>setAuto(!auto);
+$("go").onclick=()=>{$("gate").classList.add("off");bgm.play().catch(()=>{});scrollTo(0,0);
+ const it=$("intro");it.classList.add("on");let n=0;
+ const iv=setInterval(()=>{n+=4;$("cnt").textContent=Math.min(n,100);if(n>=100){clearInterval(iv);setTimeout(()=>it.classList.add("q"),300);
+  setTimeout(()=>{it.classList.add("off");document.body.classList.remove("lock");document.body.classList.add("go");
+   setTimeout(()=>g.classList.add("done"),3300);setTimeout(()=>setAuto(true),7500)},2800)}},40)};
+</script></body></html>
